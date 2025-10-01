@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ELITE LETTSOM LTD | Construction, Real Estate, Trading & Agriculture</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
     <style>
         /* CSS Variables */
         :root {
@@ -14,293 +16,8 @@
             --light: #f7fafc;
             --dark: #2d3748;
             --gray: #718096;
-            --transition: all 0.3s ease;
-        }
-
-        /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--dark);
-            background-color: var(--light);
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        h1, h2, h3, h4 {
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        h2:after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: var(--secondary);
-        }
-
-        h3 {
-            font-size: 1.5rem;
-        }
-
-        p {
-            margin-bottom: 1rem;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        img {
-            max-width: 100%;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: var(--secondary);
-            color: var(--primary);
-            border: none;
-            border-radius: 4px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .btn:hover {
-            background: #c19b2a;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #152642;
-        }
-
-        /* Header Styles */
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 15px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0;
-        }
-
-        .logo span {
-            color: var(--secondary);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 30px;
-        }
-
-        nav ul li a {
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        nav ul li a:hover {
-            color: var(--secondary);
-        }
-
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section with Integrated Slider */
-        .hero {
-            height: 100vh;
-            position: relative;
-            color: white;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .hero-slider {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .hero-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .hero-slide.active {
-            opacity: 1;
-        }
-
-        .hero-slide::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(26, 54, 93, 0.7);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero-slide-info {
-            position: absolute;
-            bottom: 100px;
-            left: 0;
-            right: 0;
-            z-index: 2;
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .hero-slide-info h3 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            color: var(--secondary);
-        }
-
-        .hero-slide-info p {
-            font-size: 1rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .hero-nav {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-            display: flex;
-            gap: 10px;
-        }
-
-        .hero-nav-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .hero-nav-dot.active {
-            background: var(--secondary);
-        }
-
-        .hero-arrows {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            transition: var(--transition);
-            z-index: 2;
-        }
-
-        .hero-arrows:hover {
-            background: rgba(212, 175, 55, 0.8);
-        }
-
-        .hero-prev {
-            left: 20px;
-        }
-
-        .hero-next {
-            right: 20px;
+            --green: #2d7d32;
+            --transition: all 0.1s ease;
         }
 
         /* Reset & Base Styles */
@@ -462,6 +179,85 @@
             cursor: pointer;
         }
 
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 54, 93, 0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            gap: 10px;
+        }
+
+        .hero-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hero-indicator.active {
+            background: var(--secondary);
+            transform: scale(1.2);
+        }
+
         /* Services Section */
         .services-grid {
             display: grid;
@@ -494,6 +290,102 @@
 
         .service-content {
             padding: 25px;
+        }
+
+        /* Sector Sliders Section */
+        .sectors {
+            background: #f8f9fa;
+        }
+
+        .sector-slider {
+            margin-bottom: 60px;
+        }
+
+        .sector-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sector-icon {
+            background: var(--primary);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .sector-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .sector-description {
+            color: var(--gray);
+            max-width: 600px;
+        }
+
+        .sector-slides {
+            position: relative;
+        }
+
+        .sector-slide {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 0 15px;
+        }
+
+        .slide-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .sector-slide:hover .slide-image img {
+            transform: scale(1.05);
+        }
+
+        .slide-content {
+            padding: 20px;
+        }
+
+        .slide-content h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .slick-prev, .slick-next {
+            width: 40px;
+            height: 40px;
+            z-index: 10;
+        }
+
+        .slick-prev {
+            left: -50px;
+        }
+
+        .slick-next {
+            right: -50px;
+        }
+
+        .slick-prev:before, .slick-next:before {
+            font-size: 40px;
+            color: var(--primary);
         }
 
         /* About Section */
@@ -693,6 +585,22 @@
             color: var(--gray);
         }
 
+        /* Agriculture-specific styling */
+        .agriculture .sector-icon {
+            background: var(--green);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .slick-prev {
+                left: -30px;
+            }
+            
+            .slick-next {
+                right: -30px;
+            }
+        }
+
         @media (max-width: 992px) {
             h1 {
                 font-size: 2.8rem;
@@ -715,29 +623,43 @@
                 left: 50%;
                 transform: translateX(-50%);
             }
+            
+            .slick-prev, .slick-next {
+                display: none !important;
+            }
         }
 
         @media (max-width: 768px) {
             .mobile-menu {
                 display: block;
+                color: white;
+                transition: var(--transition);
+            }
+            
+            .mobile-menu:hover {
+                color: var(--secondary);
             }
             
             nav {
                 position: fixed;
-                top: 70px;
+                top: 85px;
                 left: 0;
+                right: 0;
                 width: 100%;
                 background: var(--primary);
                 padding: 20px;
                 transform: translateY(-100%);
                 opacity: 0;
-                transition: var(--transition);
+                visibility: hidden;
+                transition: all 0.3s ease;
                 box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 999;
             }
             
             nav.active {
                 transform: translateY(0);
                 opacity: 1;
+                visibility: visible;
             }
             
             nav ul {
@@ -745,7 +667,19 @@
             }
             
             nav ul li {
-                margin: 10px 0;
+                margin: 15px 0;
+                margin-left: 0;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                font-size: 1.1rem;
+            }
+            
+            nav ul li:last-child a {
+                border-bottom: none;
             }
             
             h1 {
@@ -760,16 +694,14 @@
                 padding: 60px 0;
             }
             
-            .hero-arrows {
-                display: none;
+            .sector-header {
+                flex-direction: column;
+                text-align: center;
             }
-
-            .hero-slide-info h3 {
-                font-size: 1.4rem;
-            }
-
-            .hero-slide-info p {
-                font-size: 0.9rem;
+            
+            .sector-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
             }
         }
 
@@ -784,6 +716,24 @@
             
             .hero p {
                 font-size: 1rem;
+            }
+            
+            .sector-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content .btn {
+                display: block;
+                margin-bottom: 10px;
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-content .btn:last-child {
+                margin-bottom: 0;
             }
         }
     </style>
@@ -802,6 +752,7 @@
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#services">Services</a></li>
+                    <li><a href="#sectors">Business Sectors</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
@@ -810,55 +761,33 @@
         </div>
     </header>
 
-    <!-- Hero Section with Integrated Slider -->
+    <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-slider">
             <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1471194402529-8e0f5a675de6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
             <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')"></div>
             <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')"></div>
         </div>
-
-        <button class="hero-arrows hero-prev" onclick="previousHeroSlide()">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-        <button class="hero-arrows hero-next" onclick="nextHeroSlide()">
-            <i class="fas fa-chevron-right"></i>
-        </button>
 
         <div class="container">
             <div class="hero-content">
-                <h1>Building Excellence <br>Creating Value</h1>
-                <!-- <p>ELITE LETTSOM LTD is a premier provider of construction, real estate, trading, and agriculture services with a commitment to quality, innovation, and client satisfaction.</p> -->
+                <h1>Building Excellence, Creating Value</h1>
+                <p>ELITE LETTSOM LTD is a premier provider of construction, real estate, trading, and agriculture services with a commitment to quality, innovation, and client satisfaction.</p>
                 <a href="#contact" class="btn">Get In Touch</a>
-                <a href="#services" class="btn btn-primary">Our Services</a>
+                <a href="#sectors" class="btn btn-primary">Our Business Sectors</a>
             </div>
         </div>
 
-        <div class="hero-slide-info">
-            <div id="slideInfo0" class="slide-info active">
-                <h3>Construction & Infrastructure</h3>
-                <p>Delivering quality construction services with attention to detail and commitment to safety standards</p>
-            </div>
-            <div id="slideInfo1" class="slide-info" style="display: none;">
-                <h3>Real Estate Development</h3>
-                <p>Comprehensive real estate services from development to management and leasing solutions</p>
-            </div>
-            <div id="slideInfo2" class="slide-info" style="display: none;">
-                <h3>International Trading</h3>
-                <p>Facilitating import and export of quality goods with reliable supply chains worldwide</p>
-            </div>
-            <div id="slideInfo3" class="slide-info" style="display: none;">
-                <h3>Agriculture & Farming</h3>
-                <p>Sustainable agriculture practices and modern farming techniques for food security</p>
-            </div>
-        </div>
-
-        <div class="hero-nav">
-            <span class="hero-nav-dot active" onclick="currentHeroSlide(1)"></span>
-            <span class="hero-nav-dot" onclick="currentHeroSlide(2)"></span>
-            <span class="hero-nav-dot" onclick="currentHeroSlide(3)"></span>
-            <span class="hero-nav-dot" onclick="currentHeroSlide(4)"></span>
+        <div class="hero-indicators">
+            <span class="hero-indicator active" onclick="goToSlide(0)"></span>
+            <span class="hero-indicator" onclick="goToSlide(1)"></span>
+            <span class="hero-indicator" onclick="goToSlide(2)"></span>
+            <span class="hero-indicator" onclick="goToSlide(3)"></span>
+            <span class="hero-indicator" onclick="goToSlide(4)"></span>
+            <span class="hero-indicator" onclick="goToSlide(5)"></span>
         </div>
     </section>
 
@@ -922,21 +851,205 @@
                     </div>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-seedling"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>Agriculture & Farming</h3>
-                        <p>Sustainable agricultural practices, crop production, livestock management, and agricultural technology solutions for modern farming.</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
+                    <div class="service-icon" style="background-color: var(--green);">
                         <i class="fas fa-tractor"></i>
                     </div>
                     <div class="service-content">
-                        <h3>Agricultural Equipment & Machinery</h3>
-                        <p>Supply and maintenance of modern agricultural equipment, farming machinery, and irrigation systems for enhanced productivity.</p>
+                        <h3>Agriculture (Farming)</h3>
+                        <p>Modern agricultural practices and farming solutions focused on sustainability and high-yield production.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Sectors Section with Sliders -->
+    <section class="sectors" id="sectors">
+        <div class="container">
+            <h2>Our Business Sectors</h2>
+            
+            <!-- Construction Sector -->
+            <div class="sector-slider">
+                <div class="sector-header">
+                    <div class="sector-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div>
+                        <h3 class="sector-title">Construction & Civil Engineering</h3>
+                        <p class="sector-description">Comprehensive construction services delivering quality infrastructure and building solutions.</p>
+                    </div>
+                </div>
+                <div class="sector-slides construction-slider">
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Road Construction">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Road Construction</h4>
+                            <p>Building and maintaining high-quality road networks for urban and rural connectivity.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Building Construction">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Building Construction</h4>
+                            <p>Residential, commercial, and industrial building projects delivered on time and within budget.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Civil Engineering">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Civil Engineering Works</h4>
+                            <p>Structural design, project management, and construction supervision for complex projects.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Electrical Works">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Electrical & Plumbing</h4>
+                            <p>Professional installation and maintenance of electrical systems and plumbing infrastructure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Real Estate Sector -->
+            <div class="sector-slider">
+                <div class="sector-header">
+                    <div class="sector-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <h3 class="sector-title">Real Estate</h3>
+                        <p class="sector-description">Comprehensive real estate services from development to management and investment.</p>
+                    </div>
+                </div>
+                <div class="sector-slides real-estate-slider">
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Real Estate Development">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Real Estate Development</h4>
+                            <p>Transforming visions into reality with innovative residential and commercial developments.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Property Management">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Property Management</h4>
+                            <p>Comprehensive management services ensuring optimal performance of real estate assets.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Real Estate Investment">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Real Estate Investment</h4>
+                            <p>Strategic investment opportunities in prime residential and commercial properties.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trading Sector -->
+            <div class="sector-slider">
+                <div class="sector-header">
+                    <div class="sector-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div>
+                        <h3 class="sector-title">Trading & Commerce</h3>
+                        <p class="sector-description">Global trading solutions connecting markets and facilitating international commerce.</p>
+                    </div>
+                </div>
+                <div class="sector-slides trading-slider">
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="General Trading">
+                        </div>
+                        <div class="slide-content">
+                            <h4>General Trading</h4>
+                            <p>Diverse trading services across multiple product categories with reliable supply chains.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Import Services">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Import Services</h4>
+                            <p>Efficient import solutions bringing quality products from global markets to local consumers.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Export Services">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Export Services</h4>
+                            <p>Facilitating the export of quality products to international markets with streamlined logistics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Agriculture Sector -->
+            <div class="sector-slider agriculture">
+                <div class="sector-header">
+                    <div class="sector-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <div>
+                        <h3 class="sector-title">Agriculture & Farming</h3>
+                        <p class="sector-description">Modern agricultural practices focused on sustainability and high-yield production.</p>
+                    </div>
+                </div>
+                <div class="sector-slides agriculture-slider">
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Crop Farming">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Crop Farming</h4>
+                            <p>Modern cultivation techniques for high-yield production of various agricultural crops.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1471194402529-8e0f5a675de6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Livestock Farming">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Livestock Farming</h4>
+                            <p>Professional animal husbandry and livestock management for sustainable production.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Agricultural Technology">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Agricultural Technology</h4>
+                            <p>Implementing modern farming technologies for improved efficiency and productivity.</p>
+                        </div>
+                    </div>
+                    <div class="sector-slide">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Sustainable Farming">
+                        </div>
+                        <div class="slide-content">
+                            <h4>Sustainable Farming</h4>
+                            <p>Eco-friendly agricultural practices that protect the environment while ensuring productivity.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -949,9 +1062,9 @@
             <div class="about-container">
                 <div class="about-content">
                     <h2>About ELITE LETTSOM LTD</h2>
-                    <p>ELITE LETTSOM LTD is a diversified company with expertise across multiple sectors including construction, real estate, and trading. With years of experience and a commitment to excellence, we have established ourselves as a trusted partner for clients seeking quality and reliability.</p>
-                    <p>Our multidisciplinary approach allows us to deliver integrated solutions that meet the evolving needs of our clients. From large-scale construction projects to international trade, we bring professionalism, innovation, and value to every endeavor.</p>
-                    <p>At ELITE LETTSOM LTD, we believe in building lasting relationships with our clients through transparency, integrity, and outstanding service delivery.</p>
+                    <p>ELITE LETTSOM LTD is a diversified company with expertise across multiple sectors including construction, real estate, trading, and agriculture. With years of experience and a commitment to excellence, we have established ourselves as a trusted partner for clients seeking quality and reliability.</p>
+                    <p>Our multidisciplinary approach allows us to deliver integrated solutions that meet the evolving needs of our clients. From large-scale construction projects to international trade and sustainable agriculture, we bring professionalism, innovation, and value to every endeavor.</p>
+                    <p>At ELITE LETTSOM LTD, we believe in building lasting relationships with our clients through transparency, integrity, and outstanding service delivery across all our business sectors.</p>
                     <a href="#contact" class="btn">Contact Us</a>
                 </div>
                 <div class="about-image">
@@ -981,10 +1094,10 @@
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Residential Development">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Agricultural Project">
                     <div class="project-overlay">
-                        <h3>Residential Community</h3>
-                        <p>Luxury residential development with modern amenities.</p>
+                        <h3>Agricultural Development</h3>
+                        <p>Sustainable farming project implementing modern agricultural techniques.</p>
                     </div>
                 </div>
             </div>
@@ -1003,7 +1116,7 @@
                         </div>
                         <div>
                             <h3>Our Office</h3>
-                            <p>123 Business District, City Center<br>Metropolis, MP 12345</p>
+                            <p>101 Edmonton Street, Adenta<br>Greater Accra Region <br> GA-001-2354</p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -1012,7 +1125,7 @@
                         </div>
                         <div>
                             <h3>Phone</h3>
-                            <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                            <p>+233 (54) 192 0052<br>+44 (738) 066 9242</p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -1065,7 +1178,7 @@
             <div class="footer-container">
                 <div class="footer-col">
                     <h3>ELITE LETTSOM LTD</h3>
-                    <p>Building excellence and creating value through our diverse portfolio of construction, real estate, and trading services.</p>
+                    <p>Building excellence and creating value through our diverse portfolio of construction, real estate, trading, and agriculture services.</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
@@ -1078,6 +1191,7 @@
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#services">Services</a></li>
+                        <li><a href="#sectors">Business Sectors</a></li>
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#projects">Projects</a></li>
                         <li><a href="#contact">Contact</a></li>
@@ -1092,6 +1206,7 @@
                         <li><a href="#">Real Estate Development</a></li>
                         <li><a href="#">General Trading</a></li>
                         <li><a href="#">Import & Export</a></li>
+                        <li><a href="#">Agriculture (Farming)</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -1111,6 +1226,8 @@
         </div>
     </footer>
 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script>
         // Mobile Menu Toggle
         const mobileMenu = document.querySelector('.mobile-menu');
@@ -1163,77 +1280,143 @@
                 header.style.backgroundColor = 'var(--primary)';
             }
         });
-        
+
         // Hero Slider Functionality
-        let currentHeroSlideIndex = 0;
+        let currentHeroSlide = 0;
         const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroIndicators = document.querySelectorAll('.hero-indicator');
         const totalHeroSlides = heroSlides.length;
-        let heroSlideInterval;
-        
+        let heroSliderInterval;
+
         function showHeroSlide(index) {
-            const heroDots = document.querySelectorAll('.hero-nav-dot');
-            const slideInfos = document.querySelectorAll('.slide-info');
-            
-            // Hide all slides and info
+            // Remove active class from all slides and indicators
             heroSlides.forEach(slide => slide.classList.remove('active'));
-            slideInfos.forEach(info => {
-                info.classList.remove('active');
-                info.style.display = 'none';
-            });
-            heroDots.forEach(dot => dot.classList.remove('active'));
+            heroIndicators.forEach(indicator => indicator.classList.remove('active'));
             
-            // Show current slide and info
-            heroSlides[currentHeroSlideIndex].classList.add('active');
-            slideInfos[currentHeroSlideIndex].classList.add('active');
-            slideInfos[currentHeroSlideIndex].style.display = 'block';
-            heroDots[currentHeroSlideIndex].classList.add('active');
+            // Add active class to current slide and indicator
+            heroSlides[index].classList.add('active');
+            heroIndicators[index].classList.add('active');
         }
-        
+
         function nextHeroSlide() {
-            currentHeroSlideIndex++;
-            if (currentHeroSlideIndex >= totalHeroSlides) currentHeroSlideIndex = 0;
-            showHeroSlide(currentHeroSlideIndex);
-            resetHeroSlideInterval();
+            currentHeroSlide = (currentHeroSlide + 1) % totalHeroSlides;
+            showHeroSlide(currentHeroSlide);
         }
-        
-        function previousHeroSlide() {
-            currentHeroSlideIndex--;
-            if (currentHeroSlideIndex < 0) currentHeroSlideIndex = totalHeroSlides - 1;
-            showHeroSlide(currentHeroSlideIndex);
-            resetHeroSlideInterval();
+
+        function goToSlide(index) {
+            currentHeroSlide = index;
+            showHeroSlide(currentHeroSlide);
+            resetHeroSlider();
         }
-        
-        function currentHeroSlide(index) {
-            currentHeroSlideIndex = index - 1;
-            showHeroSlide(currentHeroSlideIndex);
-            resetHeroSlideInterval();
+
+        function resetHeroSlider() {
+            clearInterval(heroSliderInterval);
+            heroSliderInterval = setInterval(nextHeroSlide, 4000);
         }
-        
-        function autoHeroSlide() {
-            currentHeroSlideIndex++;
-            if (currentHeroSlideIndex >= totalHeroSlides) currentHeroSlideIndex = 0;
-            showHeroSlide(currentHeroSlideIndex);
-        }
-        
-        function resetHeroSlideInterval() {
-            clearInterval(heroSlideInterval);
-            heroSlideInterval = setInterval(autoHeroSlide, 5000);
-        }
-        
+
         // Initialize hero slider
         document.addEventListener('DOMContentLoaded', () => {
             showHeroSlide(0);
-            heroSlideInterval = setInterval(autoHeroSlide, 5000);
+            heroSliderInterval = setInterval(nextHeroSlide, 4000);
         });
-        
-        // Pause hero slider on hover
+
+        // Pause slider on hover
         const heroSection = document.querySelector('.hero');
         heroSection.addEventListener('mouseenter', () => {
-            clearInterval(heroSlideInterval);
+            clearInterval(heroSliderInterval);
         });
-        
+
         heroSection.addEventListener('mouseleave', () => {
-            heroSlideInterval = setInterval(autoHeroSlide, 5000);
+            resetHeroSlider();
+        });
+
+        // Initialize Slick Sliders
+        $(document).ready(function(){
+            $('.construction-slider').slick({
+                dots: true,
+                arrows: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+            
+            $('.real-estate-slider').slick({
+                dots: true,
+                arrows: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 2,
+                slidesToScroll: 1,
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+            
+            $('.trading-slider').slick({
+                dots: true,
+                arrows: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 2,
+                slidesToScroll: 1,
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+            
+            $('.agriculture-slider').slick({
+                dots: true,
+                arrows: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
         });
     </script>
 </body>
