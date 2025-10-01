@@ -632,24 +632,34 @@
         @media (max-width: 768px) {
             .mobile-menu {
                 display: block;
+                color: white;
+                transition: var(--transition);
+            }
+            
+            .mobile-menu:hover {
+                color: var(--secondary);
             }
             
             nav {
                 position: fixed;
-                top: 70px;
+                top: 85px;
                 left: 0;
+                right: 0;
                 width: 100%;
                 background: var(--primary);
                 padding: 20px;
                 transform: translateY(-100%);
                 opacity: 0;
-                transition: var(--transition);
+                visibility: hidden;
+                transition: all 0.3s ease;
                 box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 999;
             }
             
             nav.active {
                 transform: translateY(0);
                 opacity: 1;
+                visibility: visible;
             }
             
             nav ul {
@@ -657,7 +667,19 @@
             }
             
             nav ul li {
-                margin: 10px 0;
+                margin: 15px 0;
+                margin-left: 0;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                font-size: 1.1rem;
+            }
+            
+            nav ul li:last-child a {
+                border-bottom: none;
             }
             
             h1 {
